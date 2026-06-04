@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>MyCV Auth Test</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: white;
+      padding: 40px;
+    }
+
+    .box {
+      max-width: 400px;
+      background: #1c1c1c;
+      padding: 25px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: none;
+    }
+
+    button {
+      background: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    pre {
+      background: #222;
+      padding: 15px;
+      border-radius: 8px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Signup</h2>
+    <input id="signupEmail" placeholder="Email">
+    <input id="signupPassword" placeholder="Password" type="password">
+    <button onclick="signup()">Sign up</button>
+  </div>
+
+  <div class="box">
+    <h2>Signin</h2>
+    <input id="signinEmail" placeholder="Email">
+    <input id="signinPassword" placeholder="Password" type="password">
+    <button onclick="signin()">Sign in</button>
+  </div>
+
+  <div class="box">
+    <h2>Who Am I</h2>
+    <button onclick="whoami()">Check Current User</button>
+  </div>
+
+  <pre id="result">Response will show here...</pre>
+
+  <script>
+    const API = 'http://localhost:3000/auth';
+
+    async function signup() {
+      const res = await fetch(`${API}/signup`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({
+          email: document.getElementById('signupEmail').value,
+          password: document.getElementById('signupPassword').value
+        })
+      });
+
+      show(await res.json());
+    }
+
+    async function signin() {
+      const res = await fetch(`${API}/signin`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({
+          email: document.getElementById('signinEmail').value,
+          password: document.getElementById('signinPassword').value
+        })
+      });
+
+      show(await res.json());
+    }
+
+    async function whoami() {
+      const res = await fetch(`${API}/whoami`, {
+        credentials: 'include'
+      });
+
+      show(await res.json());
+    }
+
+    function show(data) {
+      document.getElementById('result').textContent =
+        JSON.stringify(data, null, 2);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>AutoValue - Car Estimate</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="logo">
+      <span>AV</span>
+      <strong>AutoValue</strong>
+    </div>
+
+    <nav>
+      <a href="#how">How it works</a>
+      <button type="button" id="openSigninBtn" class="nav-btn">Sign In</button>
+      <button type="button" id="openSignupBtn" class="nav-btn blue">Sign Up</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-left">
+        <p class="tag">Car selling value estimator</p>
+
+        <h1>Find your car’s estimated selling price.</h1>
+
+        <p class="description">
+          Sign in, enter your car details, and get an estimated selling value based on approved car reports.
+        </p>
+
+        <div class="hero-buttons">
+          <button type="button" id="startEstimateBtn" class="main-btn">Get Estimate</button>
+          <a href="#how" class="secondary-btn">How it works</a>
+        </div>
+      </div>
+
+      <div class="preview-card">
+        <p class="small-title">Example Estimate</p>
+
+        <div class="info-row">
+          <span>Car</span>
+          <strong>Toyota Corolla</strong>
+        </div>
+
+        <div class="info-row">
+          <span>Year</span>
+          <strong>2020</strong>
+        </div>
+
+        <div class="info-row">
+          <span>Mileage</span>
+          <strong>45,000 km</strong>
+        </div>
+
+        <div class="price-preview">
+          <span>Estimated selling value</span>
+          <strong>€12,000</strong>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="how-section">
+      <h2>How it works</h2>
+
+      <div class="steps">
+        <div class="step-card">
+          <span>1</span>
+          <h3>Sign in or sign up</h3>
+          <p>Create an account before using the estimator.</p>
+        </div>
+
+        <div class="step-card">
+          <span>2</span>
+          <h3>Enter car data</h3>
+          <p>Add make, model, year, mileage, and location.</p>
+        </div>
+
+        <div class="step-card">
+          <span>3</span>
+          <h3>Get value</h3>
+          <p>The backend returns the estimated selling price.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- AUTH POPUP -->
+  <div id="authModal" class="modal-bg">
+    <div class="auth-box">
+      <h2 id="authTitle">Sign In</h2>
+
+      <label>Email</label>
+      <input id="emailInput" type="email" placeholder="test@test.com" />
+
+      <label>Password</label>
+      <input id="passwordInput" type="password" placeholder="password123" />
+
+      <button type="button" id="authSubmitBtn" class="full-btn">Submit</button>
+      <button type="button" id="closeAuthBtn" class="full-btn danger">Close</button>
+
+      <p id="authMessage" class="message"></p>
+    </div>
+  </div>
+
+  <!-- ESTIMATE POPUP -->
+  <div id="estimateModal" class="modal-bg">
+    <div class="estimate-window">
+      <div class="estimate-header">
+        <div>
+          <h2>Get Car Estimate</h2>
+          <p>Enter your car data and get the estimated selling value.</p>
+        </div>
+
+        <button type="button" id="closeEstimateBtn" class="small-close">X</button>
+      </div>
+
+      <div class="estimate-grid">
+        <!-- BLOCK 1 -->
+        <div class="estimate-block">
+          <h3>Car Data</h3>
+
+          <label>Make</label>
+          <input id="makeInput" type="text" placeholder="Toyota" />
+
+          <label>Model</label>
+          <input id="modelInput" type="text" placeholder="Corolla" />
+
+          <label>Year</label>
+          <input id="yearInput" type="number" placeholder="2020" />
+
+          <label>Mileage</label>
+          <input id="mileageInput" type="number" placeholder="45000" />
+
+          <label>Longitude</label>
+          <input id="lngInput" type="number" step="any" placeholder="21.1655" />
+
+          <label>Latitude</label>
+          <input id="latInput" type="number" step="any" placeholder="42.6629" />
+
+          <button type="button" id="getEstimateBtn" class="full-btn blue-btn">
+            Get Estimated Price
+          </button>
+        </div>
+
+        <!-- BLOCK 2 -->
+        <div class="estimate-block result-block">
+          <h3>Estimated Selling Value</h3>
+
+          <p class="result-help">
+            Your estimated selling value will appear here.
+          </p>
+
+          <div id="priceBox" class="price-box hidden">
+            <span>Estimated value</span>
+            <strong id="priceResult">€0</strong>
+          </div>
+
+          <p id="estimateMessage" class="message"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
